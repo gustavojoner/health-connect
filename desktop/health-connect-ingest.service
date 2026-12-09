@@ -1,0 +1,12 @@
+[Unit]
+Description=Health Connect: recebe os dados enviados pelo celular na rede local
+After=network-online.target avahi-daemon.service
+
+[Service]
+WorkingDirectory=%h/health-connect/desktop
+ExecStart=/usr/bin/python3 -m healthconnect.ingest
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
