@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Connect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Saúde</h1>
+  <nav class="datenav">
+    <button id="prev" aria-label="Dia anterior">‹</button>
+    <input type="date" id="day">
+    <button id="next" aria-label="Próximo dia">›</button>
+  </nav>
+  <div class="sync">
+    <button id="sync" class="primary">Atualizar</button>
+    <span id="sync-status" class="muted"></span>
+  </div>
+</header>
+
+<main>
+  <section class="grid">
+    <article class="card" id="card-steps" data-metric="steps">
+      <h2><span class="dot steps"></span>Passos</h2>
+      <div class="steps-body">
+        <div id="steps-ring"></div>
+        <div>
+          <div class="big" id="steps-total">–</div>
+          <div class="muted" id="steps-goal"></div>
+        </div>
+      </div>
+      <div id="steps-hourly" class="chart"></div>
+    </article>
+
+    <article class="card" id="card-heart" data-metric="heart">
+      <h2><span class="dot heart"></span>Frequência cardíaca</h2>
+      <div class="row">
+        <div><div class="big" id="hr-latest">–</div><div class="muted">bpm, última</div></div>
+        <div class="kv">
+          <div><span>Mín–máx</span><b id="hr-range">–</b></div>
+          <div><span>Média</span><b id="hr-avg">–</b></div>
+          <div><span>Repouso</span><b id="hr-rest">–</b></div>
+        </div>
+      </div>
+      <div id="hr-chart" class="chart"></div>
+    </article>
+
+    <article class="card" id="card-sleep" data-metric="sleep">
+      <h2><span class="dot sleep"></span>Sono</h2>
+      <div class="row">
+        <div><div class="big" id="sleep-total">–</div><div class="muted" id="sleep-window"></div></div>
+        <ul class="legend" id="sleep-legend"></ul>
+      </div>
+      <div id="sleep-chart" class="chart"></div>
+    </article>
+
+    <article class="card" id="card-spo2" data-metric="spo2">
+      <h2><span class="dot spo2"></span>Oxigênio no sangue</h2>
+      <div class="row">
+        <div><div class="big" id="spo2-avg">–</div><div class="muted">média noturna</div></div>
+        <div class="kv"><div><span>Mín–máx</span><b id="spo2-range">–</b></div></div>
+      </div>
+    </article>
+
+    <article class="card" id="card-exercise">
+      <h2><span class="dot exercise"></span>Exercícios</h2>
+      <ul id="exercise-list" class="exlist"></ul>
+    </article>
+  </section>
+
+  <section class="card trends">
+    <div class="trend-head">
+      <h2>Tendências</h2>
+      <div class="tabs" id="metric-tabs">
+        <button data-metric="steps" class="active">Passos</button>
+        <button data-metric="heart">FC</button>
+        <button data-metric="sleep">Sono</button>
+        <button data-metric="spo2">SpO₂</button>
+      </div>
+      <div class="tabs" id="period-tabs">
+        <button data-days="7" class="active">Semana</button>
+        <button data-days="30">Mês</button>
+        <button data-days="90">3 meses</button>
+      </div>
+    </div>
+    <div id="trend-stats" class="trend-stats"></div>
+    <div id="trend-chart" class="chart tall"></div>
+  </section>
+</main>
+<div id="tip" class="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
