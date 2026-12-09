@@ -1,12 +1,14 @@
 import json
+import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
-DATA = BASE / "data"
+HOME = os.environ.get("HEALTH_CONNECT_HOME")
+DATA = Path(HOME) / "data" if HOME else BASE / "data"
 DB_PATH = DATA / "health.db"
-CONFIG_PATH = BASE / "config.json"
+CONFIG_PATH = Path(HOME) / "config.json" if HOME else BASE / "config.json"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS heart_rate (ts_ms INTEGER PRIMARY KEY, bpm REAL NOT NULL);
@@ -24,7 +26,7 @@ DEFAULT_CONFIG = {"steps_goal": 6000, "port": 8765}
 
 
 def connect():
-    DATA.mkdir(exist_ok=True)
+    DATA.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB_PATH)
     con.executescript(SCHEMA)
     return con

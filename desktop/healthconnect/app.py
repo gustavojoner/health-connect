@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import threading
 from datetime import date, datetime, timedelta
@@ -1124,6 +1125,9 @@ class App(Adw.Application):
 
     def do_activate(self):
         if not self.win:
+            if not ingest.listening():
+                subprocess.Popen(["systemctl", "--user", "start", "health-connect-ingest"],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             self.win = Window(self)
         self.win.present()
 

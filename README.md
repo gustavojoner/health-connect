@@ -65,6 +65,14 @@ Nas capturas do celular, o nome do PC, o IP e a impressão digital estão borrad
 
 ## PC (Linux)
 
+### Instalar (Ubuntu/Debian)
+
+Baixe o `health-connect_1.0_all.deb` em [Releases](../../releases) e abra com dois cliques. A Central de Aplicativos instala as dependências.
+
+O app aparece no menu como **Health Connect**. O receptor sobe sozinho ao abrir o app e, a partir do próximo login, junto com a sessão. Os dados ficam em `~/.local/share/health-connect/`.
+
+### Rodar do código
+
 Requisitos: Python 3.11+, GTK 4, libadwaita (PyGObject), `openssl` e `avahi-utils`.
 
 ```bash
@@ -88,6 +96,12 @@ systemctl --user enable --now health-connect-ingest
 ```
 
 Os dados ficam em `desktop/data/` (fora do Git).
+
+Gerar o `.deb`:
+
+```bash
+packaging/build-deb.sh 1.0   # sai em dist/
+```
 
 ## Android
 
@@ -113,4 +127,5 @@ Para parear:
 android/   app Android (Kotlin)
 desktop/   receptor, app GTK e versão web (Python)
 docs/      imagens do README
+packaging/ script do pacote .deb
 ```
