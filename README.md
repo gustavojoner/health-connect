@@ -28,6 +28,8 @@ Relógio ──► Health Connect (Android) ──► app HealthConnectPC ──
 
 ## Telas
 
+### App no PC
+
 | Atividade | Coração |
 |---|---|
 | ![Atividade](docs/img/activity.png) | ![Coração](docs/img/heart.png) |
@@ -37,6 +39,22 @@ Relógio ──► Health Connect (Android) ──► app HealthConnectPC ──
 | ![Sono](docs/img/sleep.png) | ![Exercícios](docs/img/exercise.png) |
 
 As imagens usam dados de demonstração (`./run.sh demo`).
+
+### App no celular
+
+| Tela principal | Parear com o computador | Código de pareamento |
+|---|---|---|
+| <img src="docs/img/phone-main.png" width="260"> | <img src="docs/img/phone-pair.png" width="260"> | <img src="docs/img/phone-code.png" width="260"> |
+
+### Configurações no PC
+
+| Celular | Parear celular |
+|---|---|
+| ![Configurações: celular](docs/img/settings-phone.png) | ![Código de pareamento](docs/img/settings-pair.png) |
+
+<p align="center"><img src="docs/img/settings-sync.png" width="640" alt="Configurações: sincronização"></p>
+
+Nas capturas do celular, o nome do PC, o IP e a impressão digital estão borrados. As do PC usam valores fictícios.
 
 ## Segurança
 
